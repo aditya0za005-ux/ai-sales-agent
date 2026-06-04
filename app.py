@@ -6,7 +6,7 @@ load_dotenv()
 
 from main import run_agent
 
-# ── Page config ───────────────────────────────────────────────────────────────
+#Page config 
 st.set_page_config(
     page_title="SalesFlow AI Agent",
     page_icon="⚡",
@@ -14,7 +14,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ── Custom CSS ────────────────────────────────────────────────────────────────
+#Custom CSS 
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
@@ -125,7 +125,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# ── Sidebar ────────────────────────────────────────────────────────────────────
+#Sidebar 
 with st.sidebar:
     st.markdown("## ⚡ SalesFlow AI")
     st.markdown("*Autonomous outbound sales agent*")
@@ -159,7 +159,7 @@ with st.sidebar:
     st.caption("DRY_RUN=true in .env → emails simulated, not sent")
 
 
-# ── Main area ─────────────────────────────────────────────────────────────────
+#Main area 
 st.markdown("# ⚡ SalesFlow AI Agent")
 st.markdown("*Scans market signals → enriches leads → writes personalised emails → executes outreach*")
 st.divider()
@@ -195,7 +195,7 @@ if run_btn:
             st.error(str(e))
 
 
-# ── Results ───────────────────────────────────────────────────────────────────
+#Results 
 if st.session_state.result:
     result = st.session_state.result
 
