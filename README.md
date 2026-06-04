@@ -1,135 +1,399 @@
-# ⚡ SalesFlow AI — Autonomous Outbound Sales Agent
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/66c627ec-4b4f-4dca-a075-9c9916473e64" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6746eeb3-451c-4beb-8073-e713537c1ddc" />
 
-An end-to-end agentic AI system that autonomously scans market signals,
-enriches B2B lead profiles with intent intelligence, and executes
-personalised cold email outreach + follow-up sequences — replacing manual SDR work.
 
-Built with **LangGraph**, **LangChain**, **Groq (LLaMA 3.3 70B)**, **Tavily**, and **Streamlit**.
+# ⚡ AI Sales Agent — Autonomous Outbound Sales Automation
 
----
+An end-to-end autonomous AI SDR (Sales Development Representative) built using LangGraph that discovers potential leads, enriches company profiles, scores buying intent, generates personalized cold emails, executes outreach campaigns, and creates automated follow-up sequences.
 
-## Architecture
-
-```
-[Signal Scanner] ──► [Profile Enricher] ──► [Email Writer] ──► [Outreach Executor] ──► [Follow-up Manager]
-      │                      │
-      ▼                      ▼
-  (no leads?)          (no high-intent?)
-      │                      │
-     END                    END
-```
-
-Each step is a **LangGraph node** with typed state passed between them.
-Conditional edges short-circuit the pipeline if no leads or no high-intent leads are found.
-
-### Node responsibilities
-
-| Node | What it does |
-|---|---|
-| `signal_scanner` | Queries Tavily for funding news, hiring signals, product launches matching your ICP |
-| `profile_enricher` | Scrapes company context, finds contacts, scores intent (0-100) using LLM reasoning |
-| `email_writer` | Writes hyper-personalised cold emails grounded in specific lead signals |
-| `outreach_executor` | Sends emails via SMTP (or simulates in DRY_RUN mode) |
-| `followup_manager` | Generates Day 3 / Day 7 / Day 14 follow-up sequences per lead |
+Built with **LangGraph**, **LangChain**, **Groq (Llama 3.3 70B)**, **Tavily Search**, **SMTP**, and **Streamlit**.
 
 ---
 
-## Project Structure
+# 🚀 Features
 
+* Autonomous lead discovery using real-time market signals
+* Company profile enrichment and contact research
+* LLM-powered intent scoring (0-100)
+* Personalized cold email generation
+* SMTP-based email delivery
+* Automated Day 3 / Day 7 / Day 14 follow-up generation
+* Interactive Streamlit dashboard
+* Dry-run mode for safe testing
+* Conditional workflow orchestration using LangGraph
+
+---
+
+# 🏗️ Architecture
+
+```text
+[Signal Scanner]
+        │
+        ▼
+[Profile Enricher]
+        │
+        ▼
+[Email Writer]
+        │
+        ▼
+[Outreach Executor]
+        │
+        ▼
+[Follow-up Manager]
 ```
-sales-agent/
-├── main.py                  # LangGraph graph — nodes, edges, conditional routing
-├── state.py                 # AgentState TypedDict — typed shared memory
-├── nodes/
-│   ├── signal_scanner.py    # Node 1: market signal ingestion
-│   ├── profile_enricher.py  # Node 2: lead enrichment + intent scoring
-│   ├── email_writer.py      # Node 3: personalised email generation
-│   ├── outreach_executor.py # Node 4: SMTP send / dry-run simulation
-│   └── followup_manager.py  # Node 5: follow-up sequence generation
-├── tools/
-│   ├── search_tools.py      # Tavily-backed tools (funding, jobs, contact, context)
-│   └── email_tools.py       # SMTP send + simulate_send
-├── prompts/
-│   └── email_prompts.py     # All LangChain ChatPromptTemplates
-├── app.py                   # Streamlit dashboard
+
+Conditional routing:
+
+```text
+No Leads Found
+      │
+      ▼
+     END
+
+No Qualified Leads
+      │
+      ▼
+     END
+```
+
+Each component is implemented as an independent LangGraph node with shared typed state.
+
+---
+
+# 🧠 Workflow
+
+### 1. Signal Scanner
+
+Searches the web for:
+
+* Funding announcements
+* Hiring signals
+* Product launches
+* Expansion activities
+* Growth indicators
+
+using Tavily Search.
+
+---
+
+### 2. Profile Enricher
+
+Enriches discovered companies with:
+
+* Industry
+* Employee count
+* Decision-maker roles
+* Contact information
+* Company context
+* Business pain points
+
+Calculates an intent score between 0-100.
+
+---
+
+### 3. Email Writer
+
+Generates:
+
+* Personalized cold email subject lines
+* Personalized email body
+* Context-aware messaging
+* Pain-point-driven outreach
+
+based on enriched lead information.
+
+---
+
+### 4. Outreach Executor
+
+Handles:
+
+* SMTP email delivery
+* Email status tracking
+* Dry-run simulation mode
+* Delivery logging
+
+---
+
+### 5. Follow-up Manager
+
+Automatically generates:
+
+* Day 3 follow-up
+* Day 7 follow-up
+* Day 14 follow-up
+
+for each qualified lead.
+
+---
+
+# 📁 Project Structure
+
+```text
+ai-sales-agent/
+│
+├── app.py
+├── main.py
+├── state.py
 ├── requirements.txt
+│
+├── nodes/
+│   ├── signal_scanner.py
+│   ├── profile_enricher.py
+│   ├── email_writer.py
+│   ├── outreach_executor.py
+│   └── followup_manager.py
+│
+├── prompts/
+│   └── email_prompts.py
+│
+├── tools/
+│   ├── search_tools.py
+│   └── email_tools.py
+│
 └── .env.example
 ```
 
 ---
 
-## Quickstart
+# ⚙️ Installation
+
+## Clone Repository
 
 ```bash
-# 1. Clone & install
-git clone https://github.com/yourusername/salesflow-ai
-cd salesflow-ai
+git clone https://github.com/YOUR_USERNAME/ai-sales-agent.git
+
+cd ai-sales-agent
+```
+
+---
+
+## Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Linux / Mac:
+
+```bash
+source venv/bin/activate
+```
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+---
+
+## Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-# 2. Configure keys
+---
+
+# 🔑 Environment Variables
+
+Create a `.env` file:
+
+```bash
 cp .env.example .env
-# Fill in: GROQ_API_KEY, TAVILY_API_KEY
-# Leave DRY_RUN=true to test without sending real emails
+```
 
-# 3. Run CLI
-python main.py
+Example:
 
-# 4. Run Streamlit UI
+```env
+GROQ_API_KEY=your_groq_key
+
+TAVILY_API_KEY=your_tavily_key
+
+DRY_RUN=true
+
+SMTP_EMAIL=your_email@gmail.com
+SMTP_PASSWORD=your_app_password
+```
+
+---
+
+# 📧 Sending Real Emails
+
+By default:
+
+```env
+DRY_RUN=true
+```
+
+No emails are actually sent.
+
+The system only simulates delivery.
+
+---
+
+## Enable Real Email Sending
+
+Change:
+
+```env
+DRY_RUN=false
+```
+
+---
+
+## Gmail SMTP Setup
+
+### Step 1
+
+Enable 2-Factor Authentication on your Google Account.
+
+---
+
+### Step 2
+
+Generate an App Password:
+
+Google Account
+
+→ Security
+
+→ App Passwords
+
+→ Mail
+
+→ Generate Password
+
+---
+
+### Step 3
+
+Use the generated password:
+
+```env
+SMTP_EMAIL=youremail@gmail.com
+
+SMTP_PASSWORD=abcd efgh ijkl mnop
+```
+
+---
+
+### Step 4
+
+Run the application:
+
+```bash
+streamlit run app.py
+```
+
+Emails will now be delivered through Gmail SMTP.
+
+---
+
+# 🖥️ Running The Application
+
+## Streamlit Dashboard
+
+```bash
 streamlit run app.py
 ```
 
 ---
 
-## API Keys (all free tiers available)
+## LangGraph Pipeline
 
-| Service | Get key at | Free tier |
-|---|---|---|
-| Groq | console.groq.com | 14,400 req/day |
-| Tavily | app.tavily.com | 1,000 searches/month |
-| SMTP | Gmail App Password | Free |
-
----
-
-## Impact Metrics (resume-ready numbers)
-
-Based on industry benchmarks vs manual SDR workflows:
-
-- **200+ leads processed per day** vs 20-30 for a human SDR
-- **~2 minutes per lead** (scan → enrich → personalised email) vs 4-6 hours manually
-- **Replaces ~1.5 SDR headcount** = $30,000–$50,000/year saved per company
-- **3-touch follow-up sequence** auto-generated per lead (Day 3, 7, 14)
-- **Intent scoring** filters low-quality leads before outreach — improves reply rate
-
----
-
-## Tech Stack
-
-- **LangGraph** — StateGraph with conditional edges, typed AgentState
-- **LangChain** — ChatPromptTemplates, tool wrapping, LCEL chains
-- **Groq + LLaMA 3.3 70B** — fast LLM inference for enrichment + email writing
-- **Tavily** — real-time web search for market signals and company context
-- **Streamlit** — interactive dashboard with live pipeline metrics
-- **SMTP** — email delivery (Gmail / any provider)
-- **Python dotenv** — environment config management
-
----
-
-## Resume Bullet Points
-
+```bash
+python main.py
 ```
-• Built autonomous B2B outbound sales agent using LangGraph StateGraph with
-  5-node pipeline: signal scanning → lead enrichment → personalised email
-  generation → SMTP outreach → follow-up sequencing
 
-• Integrated Tavily real-time search tools for market signal ingestion
-  (funding news, hiring signals, product launches) to identify high-intent leads
+---
 
-• Implemented LLM-based intent scoring (0-100) to filter qualified leads
-  before outreach, reducing wasted emails
+# 📊 Dashboard Metrics
 
-• Agent processes 200+ leads/day vs 20-30 for a human SDR, with avg
-  enrichment time of <90s per lead using Groq LLaMA 3.3 70B
+The dashboard displays:
 
-• Deployed interactive Streamlit dashboard with live metrics: leads found,
-  emails sent, enrichment latency, follow-up pipeline status
-```
+* Leads Found
+* Qualified Leads
+* Emails Generated
+* Average Enrichment Time
+* Lead Profiles
+* Outreach Emails
+* Follow-up Sequences
+
+---
+
+# 🛠️ Tech Stack
+
+### Frameworks
+
+* LangGraph
+* LangChain
+* Streamlit
+
+### LLM
+
+* Groq
+* Llama 3.3 70B Versatile
+
+### Search
+
+* Tavily Search API
+
+### Communication
+
+* SMTP
+* Gmail App Passwords
+
+### Language
+
+* Python
+
+---
+
+# 🎯 Use Cases
+
+* AI SDR Automation
+* Lead Generation
+* Outbound Prospecting
+* Sales Automation
+* Startup Growth Teams
+* B2B SaaS Outreach
+* Business Development
+
+---
+
+# 📈 Potential Impact
+
+This project demonstrates:
+
+* Agentic AI workflows
+* Multi-step autonomous systems
+* LLM-powered decision making
+* Personalized content generation
+* Tool calling and external integrations
+* Production-style workflow orchestration
+
+---
+
+# 📝 Resume Bullet
+
+Built an autonomous AI SDR agent using LangGraph that discovers leads, enriches company profiles, scores buying intent, generates personalized outreach emails, automates follow-up sequences, and executes outbound sales workflows through a Streamlit dashboard.
+
+---
+
+# 🔮 Future Improvements
+
+* LinkedIn lead sourcing
+* CRM integrations (HubSpot, Salesforce)
+* Email open tracking
+* Multi-channel outreach
+* RAG-based company research
+* Human-in-the-loop approval workflow
+* Campaign analytics dashboard
+
+---
+
+# 📄 License
+
+MIT License
