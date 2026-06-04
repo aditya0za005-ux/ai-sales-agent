@@ -11,7 +11,7 @@ from nodes.outreach_executor import outreach_executor_node
 from nodes.followup_manager import followup_manager_node
 
 
-# ── Conditional edge: stop if no leads found ──────────────────────────────────
+#Conditional edge: stop if no leads found 
 def should_continue_after_scan(state: AgentState) -> str:
     leads = state.get("leads", [])
     if not leads:
@@ -29,7 +29,7 @@ def should_continue_after_enrich(state: AgentState) -> str:
     return "write"
 
 
-# ── Build the graph ───────────────────────────────────────────────────────────
+#Build the graph 
 def build_sales_agent() -> StateGraph:
     graph = StateGraph(AgentState)
 
@@ -63,7 +63,7 @@ def build_sales_agent() -> StateGraph:
     return graph.compile()
 
 
-# ── Run the agent ─────────────────────────────────────────────────────────────
+#Run the agent 
 def run_agent(
     target_icp: str,
     product_description: str,
