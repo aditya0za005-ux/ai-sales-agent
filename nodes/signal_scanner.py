@@ -25,9 +25,7 @@ def signal_scanner_node(state: AgentState) -> dict:
 
     icp = state["target_icp"]
 
-    # --------------------------------------------------
     # Gather Market Signals
-    # --------------------------------------------------
 
     raw_chunks = []
 
@@ -92,9 +90,7 @@ def signal_scanner_node(state: AgentState) -> dict:
         f"{len(combined_signals)}"
     )
 
-    # --------------------------------------------------
     # LLM Extraction
-    # --------------------------------------------------
 
     chain = SIGNAL_SCANNER_PROMPT | llm
 
@@ -103,9 +99,7 @@ def signal_scanner_node(state: AgentState) -> dict:
         "raw_signals": combined_signals,
     })
 
-    # --------------------------------------------------
     # Robust JSON Parsing
-    # --------------------------------------------------
 
     companies = []
 
@@ -161,9 +155,7 @@ def signal_scanner_node(state: AgentState) -> dict:
 
         companies = []
 
-    # --------------------------------------------------
     # Cleanup
-    # --------------------------------------------------
 
     cleaned_companies = []
 
