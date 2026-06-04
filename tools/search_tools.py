@@ -4,7 +4,7 @@ from typing import List
 import os
 
 
-# ── Tavily web search (primary signal source) ─────────────────────────────
+# Tavily web search (primary signal source) 
 # Lazy initialisation so missing key at import time doesn't crash the module
 def _get_tavily():
     return TavilySearch(
