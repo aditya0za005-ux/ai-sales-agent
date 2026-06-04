@@ -1,6 +1,6 @@
 from langchain_core.prompts import ChatPromptTemplate
 
-# ── Signal Scanner ────────────────────────────────────────────────────────────
+#Signal Scanner 
 
 SIGNAL_SCANNER_PROMPT = ChatPromptTemplate.from_messages([
     (
@@ -55,7 +55,7 @@ Return ONLY the JSON array.
 ])
 
 
-# ── Profile Enricher ──────────────────────────────────────────────────────────
+#Profile Enricher 
 
 ENRICHMENT_PROMPT = ChatPromptTemplate.from_messages([
     ("system", """You are a B2B sales researcher. Given raw web data about a company,
@@ -81,7 +81,7 @@ Build the enriched profile."""),
 ])
 
 
-# ── Cold Email Writer ─────────────────────────────────────────────────────────
+#Cold Email Writer 
 
 COLD_EMAIL_PROMPT = ChatPromptTemplate.from_messages([
     ("system", """You are a world-class B2B cold email copywriter.
@@ -112,7 +112,7 @@ Write the cold email."""),
 ])
 
 
-# ── Follow-up Writer ──────────────────────────────────────────────────────────
+#Follow-up Writer 
 
 FOLLOWUP_PROMPT = ChatPromptTemplate.from_messages([
     ("system", """You are writing follow-up emails for a cold outreach sequence.
